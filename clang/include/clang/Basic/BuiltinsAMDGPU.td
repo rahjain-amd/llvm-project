@@ -178,6 +178,11 @@ def __builtin_amdgcn_atomic_inc32 : AMDGPUBuiltin<"uint32_t(uint32_t volatile *,
 def __builtin_amdgcn_atomic_inc64 : AMDGPUBuiltin<"uint64_t(uint64_t volatile *, uint64_t, unsigned int, char const *)">;
 
 def __builtin_amdgcn_atomic_dec32 : AMDGPUBuiltin<"uint32_t(uint32_t volatile *, uint32_t, unsigned int, char const *)">;
+
+def __builtin_amdgcn_atomic_sub_clamp32 : AMDGPUBuiltin<"uint32_t(uint32_t volatile *, uint32_t, unsigned int, char const *)">;
+def __builtin_amdgcn_atomic_cond_sub32 : AMDGPUBuiltin<"uint32_t(uint32_t volatile *, uint32_t, unsigned int, char const *)">;
+def __builtin_amdgcn_global_atomic_ordered_add_b64 : AMDGPUBuiltin<"int64_t(int64_t address_space<1> *, int64_t)", [], "gfx12-insts">;
+
 def __builtin_amdgcn_atomic_dec64 : AMDGPUBuiltin<"uint64_t(uint64_t volatile *, uint64_t, unsigned int, char const *)">;
 
 // FIXME: Need to disallow constant address space.

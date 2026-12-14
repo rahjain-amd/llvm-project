@@ -1408,6 +1408,12 @@ CIRGenFunction::emitAMDGPUBuiltinExpr(unsigned builtinId,
   case AMDGPU::BI__builtin_amdgcn_atomic_dec64:
     return emitAMDGPUAtomicRMW(*this, expr, cir::AtomicFetchKind::UDecWrap,
                                /*hasVolatileArg=*/false);
+  case AMDGPU::BI__builtin_amdgcn_atomic_sub_clamp32:
+  case AMDGPU::BI__builtin_amdgcn_atomic_cond_sub32:
+    cgm.errorNYI(expr->getSourceRange(),
+                 std::string("unimplemented AMDGPU builtin CIR: ") +
+                     getContext().BuiltinInfo.getName(builtinId));
+    return mlir::Value{};
   case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_f64:
   case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_f32:
   case AMDGPU::BI__builtin_amdgcn_global_atomic_fadd_f32:
@@ -1526,6 +1532,11 @@ CIRGenFunction::emitAMDGPUBuiltinExpr(unsigned builtinId,
     return emitBuiltinWithOneOverloadedType<5>(
                expr, "amdgcn.raw.ptr.buffer.atomic.fadd")
         .getValue();
+  case AMDGPU::BI__builtin_amdgcn_global_atomic_ordered_add_b64:
+    cgm.errorNYI(expr->getSourceRange(),
+                 std::string("unimplemented AMDGPU builtin CIR: ") +
+                     getContext().BuiltinInfo.getName(builtinId));
+    return mlir::Value{};
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fmin_f32:
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fmin_f64:
     return emitBuiltinWithOneOverloadedType<5>(

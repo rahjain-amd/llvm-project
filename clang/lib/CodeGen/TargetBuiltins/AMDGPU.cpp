@@ -2064,6 +2064,8 @@ Value *CodeGenFunction::EmitAMDGPUBuiltinExpr(unsigned BuiltinID,
   case AMDGPU::BI__builtin_amdgcn_atomic_inc64:
   case AMDGPU::BI__builtin_amdgcn_atomic_dec32:
   case AMDGPU::BI__builtin_amdgcn_atomic_dec64:
+  case AMDGPU::BI__builtin_amdgcn_atomic_sub_clamp32:
+  case AMDGPU::BI__builtin_amdgcn_atomic_cond_sub32:
   case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_f64:
   case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_f32:
   case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_v2f16:
@@ -2092,6 +2094,12 @@ Value *CodeGenFunction::EmitAMDGPUBuiltinExpr(unsigned BuiltinID,
     case AMDGPU::BI__builtin_amdgcn_atomic_dec32:
     case AMDGPU::BI__builtin_amdgcn_atomic_dec64:
       BinOp = llvm::AtomicRMWInst::UDecWrap;
+      break;
+    case AMDGPU::BI__builtin_amdgcn_atomic_sub_clamp32:
+      BinOp = llvm::AtomicRMWInst::USubSat;
+      break;
+    case AMDGPU::BI__builtin_amdgcn_atomic_cond_sub32:
+      BinOp = llvm::AtomicRMWInst::USubCond;
       break;
     case AMDGPU::BI__builtin_amdgcn_ds_faddf:
     case AMDGPU::BI__builtin_amdgcn_ds_atomic_fadd_f64:
@@ -2320,6 +2328,12 @@ Value *CodeGenFunction::EmitAMDGPUBuiltinExpr(unsigned BuiltinID,
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fmin_f64:
     return emitBuiltinWithOneOverloadedType<5>(
         *this, E, Intrinsic::amdgcn_raw_ptr_buffer_atomic_fmin);
+  case AMDGPU::BI__builtin_amdgcn_global_atomic_ordered_add_b64: {
+    llvm::Function *F = CGM.getIntrinsic(
+        Intrinsic::amdgcn_global_atomic_ordered_add_b64);
+    return Builder.CreateCall(
+        F, {EmitScalarExpr(E->getArg(0)), EmitScalarExpr(E->getArg(1))});
+  }
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fmax_f32:
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fmax_f64:
     return emitBuiltinWithOneOverloadedType<5>(

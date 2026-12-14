@@ -109,6 +109,8 @@ bool SemaAMDGPU::CheckAMDGCNBuiltinFunctionCall(const TargetInfo &TI,
   case AMDGPU::BI__builtin_amdgcn_atomic_inc64:
   case AMDGPU::BI__builtin_amdgcn_atomic_dec32:
   case AMDGPU::BI__builtin_amdgcn_atomic_dec64:
+  case AMDGPU::BI__builtin_amdgcn_atomic_sub_clamp32:
+  case AMDGPU::BI__builtin_amdgcn_atomic_cond_sub32:
   case AMDGPU::BI__builtin_amdgcn_fence: {
     bool IsFence = BuiltinID == AMDGPU::BI__builtin_amdgcn_fence;
     unsigned OrderIndex = IsFence ? 0 : 2;
