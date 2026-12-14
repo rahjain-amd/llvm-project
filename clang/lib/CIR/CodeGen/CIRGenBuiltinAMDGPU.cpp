@@ -1520,9 +1520,18 @@ CIRGenFunction::emitAMDGPUBuiltinExpr(unsigned builtinId,
     return emitBuiltinWithOneOverloadedType<5>(
                expr, "amdgcn.raw.ptr.buffer.atomic.add")
         .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_sub_clamp_u32:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.sub.clamp.u32")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_cond_sub_u32:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.cond.sub.u32")
+        .getValue();
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f32:
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f64:
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_v2f16:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_v2bf16:
     return emitBuiltinWithOneOverloadedType<5>(
                expr, "amdgcn.raw.ptr.buffer.atomic.fadd")
         .getValue();
