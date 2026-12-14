@@ -283,6 +283,27 @@ def __builtin_amdgcn_struct_buffer_store_format_v4f32 : AMDGPUBuiltin<"void(_Ext
 def __builtin_amdgcn_struct_buffer_store_format_v4f16 : AMDGPUBuiltin<"void(_ExtVector<4, _Float16>, __amdgpu_buffer_rsrc_t, int, int, int, _Constant int)", [], "16-bit-insts">;
 
 def __builtin_amdgcn_raw_ptr_buffer_atomic_add_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_add_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_sub_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_sub_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_and_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_and_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_or_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_or_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_xor_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_xor_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_smin_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_smin_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_smax_i32 : AMDGPUBuiltin<"int(int, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_smax_i64 : AMDGPUBuiltin<"int64_t(int64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_umin_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_umin_u64 : AMDGPUBuiltin<"uint64_t(uint64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_umax_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_umax_u64 : AMDGPUBuiltin<"uint64_t(uint64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_inc_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_inc_u64 : AMDGPUBuiltin<"uint64_t(uint64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_dec_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_dec_u64 : AMDGPUBuiltin<"uint64_t(uint64_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)">;
 
 def __builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f32 : AMDGPUBuiltin<"float(float, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "atomic-fadd-rtn-insts">;
 def __builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f64 : AMDGPUBuiltin<"double(double, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "flat-buffer-global-fadd-f64-inst"> {

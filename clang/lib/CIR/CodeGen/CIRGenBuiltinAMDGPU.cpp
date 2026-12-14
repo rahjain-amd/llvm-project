@@ -1517,8 +1517,60 @@ CIRGenFunction::emitAMDGPUBuiltinExpr(unsigned builtinId,
     return mlir::Value{};
   }
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_add_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_add_i64:
     return emitBuiltinWithOneOverloadedType<5>(
                expr, "amdgcn.raw.ptr.buffer.atomic.add")
+        .getValue();
+
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_sub_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_sub_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.sub")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_and_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_and_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.and")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_or_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_or_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.or")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_xor_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_xor_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.xor")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_smin_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_smin_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.smin")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_smax_i32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_smax_i64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.smax")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_umin_u32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_umin_u64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.umin")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_umax_u32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_umax_u64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.umax")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_inc_u32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_inc_u64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.inc")
+        .getValue();
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_dec_u32:
+  case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_dec_u64:
+    return emitBuiltinWithOneOverloadedType<5>(
+               expr, "amdgcn.raw.ptr.buffer.atomic.dec")
         .getValue();
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f32:
   case AMDGPU::BI__builtin_amdgcn_raw_ptr_buffer_atomic_fadd_f64:
