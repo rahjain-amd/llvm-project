@@ -1,6 +1,8 @@
 // RUN: %clang_cc1 -triple amdgpu12.00-unknown-unknown -emit-llvm -o - %s | FileCheck %s
 // RUN: %clang_cc1 -triple amdgpu12.00-unknown-unknown -O0 -emit-llvm -o - %s | FileCheck %s
 // REQUIRES: amdgpu-registered-target
+// RUN: %clang_cc1 -triple amdgcn-amd-amdhsa -target-cpu gfx1200 -emit-llvm -o - %s | FileCheck %s
+// RUN: %clang_cc1 -triple amdgcn-amd-amdhsa -target-cpu gfx1310 -emit-llvm -o - %s | FileCheck %s
 
 // CHECK-LABEL: @test_sub_clamp32(
 // CHECK: atomicrmw usub_sat

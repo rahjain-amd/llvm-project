@@ -157,6 +157,17 @@ bool SemaAMDGPU::CheckAMDGCNBuiltinFunctionCall(const TargetInfo &TI,
 
     return false;
   }
+  case AMDGPU::BI__builtin_amdgcn_global_atomic_ordered_add_b64: {
+    // Match isGFX12PlusNot12_50: gfx12 + (gfx13 or not gfx1250 line).
+    bool HasGFX1250Insts = Builtin::evaluateRequiredTargetFeatures(
+        "gfx1250-insts", CallerFeatureMap);
+    bool HasGFX13Insts = Builtin::evaluateRequiredTargetFeatures(
+        "gfx13-insts", CallerFeatureMap);
+    if (HasGFX1250Insts && !HasGFX13Insts)
+      return Diag(TheCall->getBeginLoc(), diag::err_builtin_target_unsupported)
+             << TheCall->getSourceRange();
+    return false;
+  }
   case AMDGPU::BI__builtin_amdgcn_flat_prefetch:
   case AMDGPU::BI__builtin_amdgcn_global_prefetch: {
     // Only th (bits 0-2), scope (bits 3-4) and nv (bit 5) may be set. th=7 is
