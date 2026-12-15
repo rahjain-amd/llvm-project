@@ -1,4 +1,5 @@
-// RUN: %clang_cc1 -triple amdgpu10.3-unknown-unknown -target-feature +gfx10_b-encoding -emit-llvm -o - %s -DTEST_CLAMP | FileCheck %s --check-prefix=CLAMP
+// RUN: %clang_cc1 -triple amdgpu10.3-unknown-unknown -emit-llvm -o - %s -DTEST_CLAMP | FileCheck %s --check-prefix=CLAMP
+// RUN: %clang_cc1 -triple amdgpu11.00-unknown-unknown -emit-llvm -o - %s -DTEST_CLAMP | FileCheck %s --check-prefix=CLAMP
 // RUN: %clang_cc1 -triple amdgpu12.00-unknown-unknown -emit-llvm -o - %s -DTEST_CONDSUB | FileCheck %s --check-prefix=CONDSUB
 // RUN: %clang_cc1 -triple amdgcn-amd-amdhsa -target-cpu gfx1200 -x cl -emit-llvm -o - %s -DTEST_CONDSUB | FileCheck %s --check-prefix=CONDSUB
 // RUN: %clang_cc1 -triple amdgcn-amd-amdhsa -target-cpu gfx1200 -x cl -emit-llvm -o - %s -DTEST_BF16 | FileCheck %s --check-prefix=BF16

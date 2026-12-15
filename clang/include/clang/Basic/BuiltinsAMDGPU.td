@@ -297,7 +297,7 @@ def __builtin_amdgcn_raw_ptr_buffer_atomic_fmin_f64 : AMDGPUBuiltin<"double(doub
 def __builtin_amdgcn_raw_ptr_buffer_atomic_fmax_f64 : AMDGPUBuiltin<"double(double, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "atomic-fmin-fmax-global-f64">;
 
 
-def __builtin_amdgcn_raw_ptr_buffer_atomic_sub_clamp_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "gfx10_b-encoding|gfx12-insts">;
+def __builtin_amdgcn_raw_ptr_buffer_atomic_sub_clamp_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "gfx10-3-insts|gfx12-insts">;
 def __builtin_amdgcn_raw_ptr_buffer_atomic_cond_sub_u32 : AMDGPUBuiltin<"uint32_t(uint32_t, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "gfx12-insts">;
 def __builtin_amdgcn_raw_ptr_buffer_atomic_fadd_v2bf16 : AMDGPUBuiltin<"_ExtVector<2, __bf16>(_ExtVector<2, __bf16>, __amdgpu_buffer_rsrc_t, int, int, _Constant int)", [], "atomic-buffer-pk-add-bf16-inst">;
 
